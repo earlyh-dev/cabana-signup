@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comms Under the Cabana — Sign Up</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mint:    #c8dcc8;
+    --mint-dk: #a8c4a8;
+    --coral:   #c94b3a;
+    --coral-lt:#f0796a;
+    --sand:    #f5e6c0;
+    --sand-dk: #d4b96a;
+    --teal:    #3aabaa;
+    --teal-lt: #6dcfce;
+    --text:    #2a1f14;
+    --muted:   #5a4a38;
+    --surface: #fffdf7;
+    --radius:  12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--mint);
+    background-image:
+      radial-gradient(ellipse at 10% 90%, #b8d4b8 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 10%, #d4e8d4 0%, transparent 50%);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  header {
+    text-align: center;
+    padding: 2.5rem 1rem 1rem;
+    position: relative;
+  }
+
+  .header-stripe {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--coral) 0px, var(--coral) 18px,
+      #f5e6c0 18px, #f5e6c0 36px
+    );
+    height: 8px;
+    margin-bottom: 1.5rem;
+  }
+
+  header h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: var(--coral);
+    text-shadow: 3px 3px 0 #2a1f14, -1px -1px 0 #2a1f14;
+    line-height: 1.1;
+    margin-bottom: .5rem;
+  }
+
+  header .subtitle {
+    font-size: .95rem;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+
+  .presented-by {
+    display: inline-block;
+    background: var(--sand);
+    border: 2px solid var(--sand-dk);
+    border-radius: 6px;
+    padding: .3rem 1.25rem;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-top: .75rem;
+  }
+
+  /* ── Layout ── */
+  .container { max-width: 680px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+
+  /* ── Cabana section header ── */
+  .cabana-header {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin: 2rem 0 .75rem;
+  }
+
+  .cabana-date-badge {
+    background: var(--sand);
+    border: 2.5px solid var(--sand-dk);
+    border-radius: 8px;
+    padding: .3rem .9rem;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text);
+    white-space: nowrap;
+    box-shadow: 2px 2px 0 var(--sand-dk);
+  }
+
+  .cabana-divider {
+    flex: 1;
+    height: 2px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--coral) 0, var(--coral) 8px,
+      transparent 8px, transparent 14px
+    );
+    opacity: .5;
+  }
+
+  /* ── Slot cards ── */
+  .slot-card {
+    background: var(--surface);
+    border: 1.5px solid var(--sand-dk);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin-bottom: .65rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s, transform .1s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slot-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 5px; height: 100%;
+    background: repeating-linear-gradient(
+      180deg,
+      var(--coral) 0, var(--coral) 8px,
+      var(--sand) 8px, var(--sand) 16px
+    );
+  }
+
+  .slot-card:hover {
+    border-color: var(--coral);
+    box-shadow: 0 3px 12px rgba(201,75,58,.18);
+    transform: translateY(-1px);
+  }
+
+  .slot-card.selected {
+    border-color: var(--coral);
+    background: #fff5f4;
+    box-shadow: 0 3px 14px rgba(201,75,58,.22);
+  }
+
+  .slot-card.full {
+    opacity: .55;
+    cursor: not-allowed;
+    background: #f7f4ef;
+  }
+  .slot-card.full:hover { border-color: var(--sand-dk); box-shadow: none; transform: none; }
+
+  .slot-radio {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+    flex-shrink: 0;
+    transition: border-color .15s, background .15s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .slot-card.selected .slot-radio { border-color: var(--coral); background: var(--coral); }
+  .slot-card.selected .slot-radio::after {
+    content: ''; width: 7px; height: 7px;
+    border-radius: 50%; background: #fff; display: block;
+  }
+
+  .slot-info { flex: 1; padding-left: .25rem; }
+
+  .slot-time {
+    font-weight: 700;
+    font-size: .95rem;
+    color: var(--coral);
+  }
+
+  .slot-title {
+    font-weight: 700;
+    font-size: .95rem;
+    color: var(--text);
+    margin-top: 1px;
+  }
+
+  .slot-format {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+  .format-live    { background: #fde8d8; color: #b54a1a; }
+  .format-lab     { background: #d4f0ee; color: #1a7a78; }
+  .format-open    { background: #d4f0ee; color: #1a7a78; }
+  .format-recorded{ background: #ede8f5; color: #5a3a8a; }
+
+  .slot-count { text-align: right; flex-shrink: 0; }
+  .spots-num  { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+  .spots-lbl  { font-size: .72rem; color: var(--muted); }
+  .full-badge { background: var(--mint-dk); color: var(--muted); font-size: .75rem; padding: 3px 10px; border-radius: 20px; font-weight: 700; }
+
+  /* ── Registration form ── */
+  #signup-form {
+    background: var(--surface);
+    border: 2px solid var(--sand-dk);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-top: 2rem;
+    box-shadow: 0 4px 20px rgba(42,31,20,.1);
+  }
+
+  .form-header {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--coral) 0, var(--coral) 18px,
+      var(--sand) 18px, var(--sand) 36px
+    );
+    padding: .5rem 0;
+  }
+
+  .form-header-inner {
+    background: var(--sand);
+    margin: 0 1.5rem;
+    border-radius: 6px;
+    padding: .6rem 1rem;
+    text-align: center;
+  }
+
+  .form-header-inner h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.3rem;
+    color: var(--coral);
+    text-shadow: 1px 1px 0 rgba(42,31,20,.2);
+  }
+
+  .form-body { padding: 1.5rem; }
+
+  .field { margin-bottom: 1rem; }
+  .field label {
+    display: block;
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: .3rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: .6rem .85rem;
+    border: 1.5px solid var(--sand-dk);
+    border-radius: 8px;
+    font-size: .95rem;
+    font-family: 'Nunito', sans-serif;
+    background: #fffdf7;
+    color: var(--text);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--coral);
+    box-shadow: 0 0 0 3px rgba(201,75,58,.12);
+  }
+  .field textarea { resize: vertical; min-height: 80px; }
+
+  .selected-slot-display {
+    background: #fff5f4;
+    border: 1.5px solid var(--coral);
+    border-radius: 8px;
+    padding: .6rem .85rem;
+    font-size: .9rem;
+    color: var(--coral);
+    font-weight: 700;
+  }
+  .selected-slot-display.empty {
+    color: var(--muted);
+    background: #f7f4ef;
+    border-color: var(--sand-dk);
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .optional-tag {
+    font-weight: 400;
+    font-size: .75rem;
+    text-transform: none;
+    letter-spacing: 0;
+    color: #8a7a68;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: .8rem;
+    background: var(--coral);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    margin-top: .5rem;
+    transition: background .15s, transform .1s;
+    box-shadow: 0 3px 0 #8a2a1d;
+  }
+  .submit-btn:hover { background: #b03a2a; }
+  .submit-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #8a2a1d; }
+  .submit-btn:disabled { background: #bbb; box-shadow: none; cursor: not-allowed; }
+
+  .notice {
+    font-size: .78rem;
+    color: var(--muted);
+    margin-top: .5rem;
+    text-align: center;
+  }
+
+  .message {
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-top: 1rem;
+    font-size: .9rem;
+    font-weight: 600;
+  }
+  .message.success { background: #d4f0ee; color: #1a5c5a; border: 1.5px solid var(--teal); }
+  .message.error   { background: #fde8e8; color: #8a2a1d; border: 1.5px solid var(--coral-lt); }
+
+  /* ── Admin btn ── */
+  #admin-btn {
+    position: fixed; bottom: 1.5rem; right: 1.5rem;
+    background: var(--surface);
+    border: 1.5px solid var(--sand-dk);
+    border-radius: 20px;
+    padding: .45rem 1rem;
+    font-size: .8rem;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0,0,0,.1);
+    transition: border-color .15s;
+  }
+  #admin-btn:hover { border-color: var(--coral); color: var(--coral); }
+
+  /* ── Admin modal ── */
+  #admin-modal {
+    display: none; position: fixed; inset: 0;
+    background: rgba(42,31,20,.5); z-index: 100;
+    align-items: flex-start; justify-content: center;
+    padding: 2rem 1rem; overflow-y: auto;
+  }
+  #admin-modal.open { display: flex; }
+
+  .admin-panel {
+    background: var(--surface);
+    border-radius: var(--radius);
+    width: 100%; max-width: 740px;
+    border: 2px solid var(--sand-dk);
+    overflow: hidden;
+  }
+
+  .admin-header {
+    background: var(--text);
+    color: #fff;
+    padding: 1rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .admin-header h2 { font-size: 1rem; font-weight: 700; }
+  .admin-header button {
+    background: none; border: none; color: #fff;
+    font-size: 1.2rem; cursor: pointer; opacity: .7;
+  }
+  .admin-header button:hover { opacity: 1; }
+
+  .admin-body { padding: 1.5rem; }
+
+  #admin-login { max-width: 300px; margin: 0 auto; text-align: center; }
+  #admin-login h3 { margin-bottom: 1rem; font-weight: 700; }
+  #admin-login input {
+    width: 100%; padding: .6rem .85rem;
+    border: 1.5px solid var(--sand-dk); border-radius: 8px;
+    font-size: .95rem; margin-bottom: .75rem;
+    font-family: 'Nunito', sans-serif; outline: none;
+  }
+  #admin-login input:focus { border-color: var(--coral); }
+  #admin-login button {
+    width: 100%; padding: .65rem;
+    background: var(--coral); color: #fff;
+    border: none; border-radius: 8px;
+    font-size: .95rem; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-weight: 700;
+  }
+  .admin-error { color: var(--coral); font-size: .85rem; margin-top: .5rem; }
+
+  #admin-dashboard { display: none; }
+
+  .admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: .75rem; margin-bottom: 1.5rem;
+  }
+  .stat-card {
+    background: var(--mint);
+    border-radius: 8px; padding: .75rem 1rem;
+  }
+  .stat-card .val { font-size: 1.5rem; font-weight: 700; color: var(--text); }
+  .stat-card .lbl { font-size: .75rem; color: var(--muted); margin-top: 2px; }
+
+  .admin-actions {
+    display: flex; gap: .75rem; margin-bottom: 1.25rem; flex-wrap: wrap;
+  }
+  .admin-actions button, .admin-actions select {
+    padding: .45rem 1rem;
+    border: 1.5px solid var(--sand-dk);
+    border-radius: 6px; font-size: .82rem; cursor: pointer;
+    background: var(--surface); font-family: 'Nunito', sans-serif;
+    font-weight: 700; color: var(--text);
+    transition: border-color .15s;
+  }
+  .admin-actions button:hover { border-color: var(--coral); color: var(--coral); }
+
+  #admin-table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+  thead th {
+    background: var(--mint);
+    padding: .6rem .75rem; text-align: left;
+    font-weight: 700; font-size: .72rem;
+    text-transform: uppercase; letter-spacing: .05em;
+    color: var(--muted); border-bottom: 1.5px solid var(--sand-dk);
+    white-space: nowrap;
+  }
+  tbody td { padding: .6rem .75rem; border-bottom: 1px solid var(--mint); }
+  tbody tr:hover td { background: #f7f4ef; }
+  .empty-state {
+    text-align: center; color: var(--muted);
+    padding: 2rem; font-size: .9rem;
+  }
+
+  .footer-stripe {
+    background: repeating-linear-gradient(
+      90deg,
+      var(--coral) 0, var(--coral) 18px,
+      var(--sand) 18px, var(--sand) 36px
+    );
+    height: 8px;
+    margin-top: 3rem;
+  }
+
+  @media (max-width: 480px) {
+    header { padding: 1.5rem .75rem 1rem; }
+    .form-body { padding: 1rem; }
+    .slot-card { gap: .75rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header-stripe"></div>
+
+<header>
+  <h1>Comms Under the Cabana</h1>
+  <p class="subtitle">with Hannah Early</p>
+</header>
+
+<div class="container">
+  <div id="slots-container"></div>
+
+  <div id="signup-form">
+    <div class="form-header">
+      <div class="form-header-inner">
+        <h2>Save Your Spot</h2>
+      </div>
+    </div>
+    <div class="form-body">
+      <div class="field">
+        <label>Selected session</label>
+        <div class="selected-slot-display empty" id="selected-display">Choose a session above first</div>
+      </div>
+      <div class="field">
+        <label>Your name</label>
+        <input type="text" id="field-name" placeholder="First and last name" autocomplete="name">
+      </div>
+      <div class="field">
+        <label>Email address</label>
+        <input type="email" id="field-email" placeholder="you@friscoisd.org" autocomplete="email">
+      </div>
+      <div class="field">
+        <label>Campus</label>
+        <input type="text" id="field-campus" placeholder="Your school or department">
+      </div>
+      <div class="field">
+        <label>Questions <span class="optional-tag">(optional)</span></label>
+        <textarea id="field-questions" placeholder="Drop any questions you'd like covered in the session…"></textarea>
+      </div>
+      <button class="submit-btn" id="submit-btn" onclick="handleSubmit()">Reserve my spot 🌴</button>
+      <p class="notice">You'll receive a confirmation email with details. Location will be sent closer to the date.</p>
+      <div id="form-message"></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-stripe"></div>
+
+<button id="admin-btn" onclick="openAdmin()">Admin ›</button>
+
+<div id="admin-modal">
+  <div class="admin-panel">
+    <div class="admin-header">
+      <h2>🌴 Admin — Comms Under the Cabana Signups</h2>
+      <button onclick="closeAdmin()" title="Close">✕</button>
+    </div>
+    <div class="admin-body">
+      <div id="admin-login">
+        <h3>Enter password</h3>
+        <input type="password" id="admin-pwd" placeholder="Password" onkeydown="if(event.key==='Enter')checkPwd()">
+        <button onclick="checkPwd()">Sign in</button>
+        <p class="admin-error" id="pwd-error"></p>
+      </div>
+      <div id="admin-dashboard">
+        <div class="admin-stats" id="admin-stats"></div>
+        <div class="admin-actions">
+          <button onclick="exportCSV()">⬇ Export CSV</button>
+          <button onclick="clearFilter()">Show all</button>
+          <select id="filter-slot" onchange="renderTable()">
+            <option value="">All sessions</option>
+          </select>
+        </div>
+        <div id="admin-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Campus</th>
+                <th>Session</th>
+                <th>Date &amp; Time</th>
+                <th>Questions</th>
+                <th>Signed Up</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CONFIG = {
+  adminPassword: "cabana2025",
+
+  notifyEmail: "earlyh@friscoisd.org",
+  maxPerSlot: 10,
+
+  slots: [
+    // ── July 15 ────────────────────────────────────────
+    {
+      id: "jul15-wv-1",
+      topic: "Workvivo Basics",
+      format: "Open Lab",
+      date: "Tuesday, July 15",
+      time: "10:00 – 11:00 a.m.",
+    },
+    {
+      id: "jul15-wv-2",
+      topic: "Workvivo Basics",
+      format: "Open Lab",
+      date: "Tuesday, July 15",
+      time: "11:00 a.m. – 12:00 p.m.",
+    },
+    {
+      id: "jul15-wv-3",
+      topic: "Workvivo Basics",
+      format: "Open Lab",
+      date: "Tuesday, July 15",
+      time: "12:00 – 1:00 p.m.",
+    },
+    {
+      id: "jul15-wv-4",
+      topic: "Workvivo Basics",
+      format: "Open Lab",
+      date: "Tuesday, July 15",
+      time: "1:00 – 2:00 p.m.",
+    },
+
+    // ── July 16 ────────────────────────────────────────
+    {
+      id: "jul16-nl-1",
+      topic: "Newsletters: Apptegy Engage Style",
+      format: "Open Lab",
+      date: "Wednesday, July 16",
+      time: "10:00 – 11:00 a.m.",
+    },
+    {
+      id: "jul16-nl-2",
+      topic: "Newsletters: Apptegy Engage Style",
+      format: "Open Lab",
+      date: "Wednesday, July 16",
+      time: "11:00 a.m. – 12:00 p.m.",
+    },
+    {
+      id: "jul16-nl-3",
+      topic: "Newsletters: Apptegy Engage Style",
+      format: "Open Lab",
+      date: "Wednesday, July 16",
+      time: "12:00 – 1:00 p.m.",
+    },
+    {
+      id: "jul16-nl-4",
+      topic: "Newsletters: Apptegy Engage Style",
+      format: "Open Lab",
+      date: "Wednesday, July 16",
+      time: "1:00 – 2:00 p.m.",
+    },
+
+    // ── July 21 ────────────────────────────────────────
+    {
+      id: "jul21-nl-1",
+      topic: "Newsletters: Apptegy Engage Style",
+      format: "Open Lab",
+      date: "Monday, July 21",
+      time: "12:00 – 1:00 p.m.",
+    },
+    {
+      id: "jul21-nl-2",
+      topic: "Newsletters: Apptegy Engage Style",
+      format: "Open Lab",
+      date: "Monday, July 21",
+      time: "1:00 – 2:00 p.m.",
+    },
+    {
+      id: "jul21-nl-3",
+      topic: "Newsletters: Apptegy Engage Style",
+      format: "Open Lab",
+      date: "Monday, July 21",
+      time: "2:00 – 3:00 p.m.",
+    },
+    {
+      id: "jul21-nl-4",
+      topic: "Newsletters: Apptegy Engage Style",
+      format: "Open Lab",
+      date: "Monday, July 21",
+      time: "3:00 – 4:00 p.m.",
+    },
+
+    // ── July 22 ────────────────────────────────────────
+    {
+      id: "jul22-nl-1",
+      topic: "Newsletters: Apptegy Engage Style",
+      format: "Open Lab",
+      date: "Tuesday, July 22",
+      time: "12:00 – 1:00 p.m.",
+    },
+    {
+      id: "jul22-nl-2",
+      topic: "Newsletters: Apptegy Engage Style",
+      format: "Open Lab",
+      date: "Tuesday, July 22",
+      time: "1:00 – 2:00 p.m.",
+    },
+    {
+      id: "jul22-nl-3",
+      topic: "Newsletters: Apptegy Engage Style",
+      format: "Open Lab",
+      date: "Tuesday, July 22",
+      time: "2:00 – 3:00 p.m.",
+    },
+    {
+      id: "jul22-nl-4",
+      topic: "Newsletters: Apptegy Engage Style",
+      format: "Open Lab",
+      date: "Tuesday, July 22",
+      time: "3:00 – 4:00 p.m.",
+    },
+
+    // ── July 23 ────────────────────────────────────────
+    {
+      id: "jul23-wv-1",
+      topic: "Workvivo Basics",
+      format: "Open Lab",
+      date: "Wednesday, July 23",
+      time: "10:00 – 11:00 a.m.",
+    },
+    {
+      id: "jul23-wv-2",
+      topic: "Workvivo Basics",
+      format: "Open Lab",
+      date: "Wednesday, July 23",
+      time: "11:00 a.m. – 12:00 p.m.",
+    },
+    {
+      id: "jul23-wv-3",
+      topic: "Workvivo Basics",
+      format: "Open Lab",
+      date: "Wednesday, July 23",
+      time: "12:00 – 1:00 p.m.",
+    },
+    {
+      id: "jul23-wv-4",
+      topic: "Workvivo Basics",
+      format: "Open Lab",
+      date: "Wednesday, July 23",
+      time: "1:00 – 2:00 p.m.",
+    },
+  ],
+};
+
+// ── Storage ──
+const STORAGE_KEY = "cutc_signups_v1";
+function getSignups() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; } }
+function saveSignup(e) { const s = getSignups(); s.push(e); localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }
+function countForSlot(id) { return getSignups().filter(s => s.slotId === id).length; }
+
+let selectedSlotId = null;
+
+// ── Render slots ──
+function formatClass(fmt) {
+  const f = (fmt || "").toLowerCase();
+  if (f.includes("open lab") || f.includes("open")) return "format-lab";
+  if (f.includes("live")) return "format-live";
+  if (f.includes("record")) return "format-recorded";
+  return "format-live";
+}
+
+function renderSlots() {
+  const container = document.getElementById("slots-container");
+  const groups = {};
+  CONFIG.slots.forEach(slot => {
+    const key = slot.date;
+    if (!groups[key]) groups[key] = {};
+    if (!groups[key][slot.topic]) groups[key][slot.topic] = [];
+    groups[key][slot.topic].push(slot);
+  });
+
+  container.innerHTML = "";
+
+  Object.entries(groups).forEach(([date, topics]) => {
+    const dayDiv = document.createElement("div");
+
+    dayDiv.innerHTML = `<div class="cabana-header">
+      <div class="cabana-date-badge">${date}</div>
+      <div class="cabana-divider"></div>
+    </div>`;
+
+    Object.entries(topics).forEach(([topic, slots]) => {
+      const topicLabel = document.createElement("div");
+      topicLabel.style.cssText = "font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:1rem 0 .5rem .25rem;";
+      topicLabel.textContent = topic;
+      dayDiv.appendChild(topicLabel);
+
+      slots.forEach(slot => {
+        const count = countForSlot(slot.id);
+        const spots = CONFIG.maxPerSlot - count;
+        const full  = spots <= 0;
+
+        const card = document.createElement("div");
+        card.className = "slot-card" + (full ? " full" : "");
+        card.id = "card-" + slot.id;
+        card.innerHTML = `
+          <div class="slot-radio" id="radio-${slot.id}"></div>
+          <div class="slot-info">
+            <div class="slot-time">${slot.time}</div>
+            <span class="slot-format ${formatClass(slot.format)}">${slot.format}</span>
+            <div style="font-size:.78rem;color:var(--muted);margin-top:3px;">📍 Central Admin</div>
+          </div>
+          <div class="slot-count">
+            ${full
+              ? `<span class="full-badge">Full</span>`
+              : `<div class="spots-num">${spots}</div><div class="spots-lbl">spot${spots===1?"":"s"} left</div>`
+            }
+          </div>
+        `;
+        if (!full) card.onclick = () => selectSlot(slot.id, slot);
+        dayDiv.appendChild(card);
+      });
+    });
+
+    container.appendChild(dayDiv);
+  });
+}
+
+function selectSlot(id, slot) {
+  if (selectedSlotId) document.getElementById("card-"+selectedSlotId)?.classList.remove("selected");
+  selectedSlotId = id;
+  document.getElementById("card-"+id)?.classList.add("selected");
+  const d = document.getElementById("selected-display");
+  d.textContent = `${slot.topic} · ${slot.date}, ${slot.time}`;
+  d.classList.remove("empty");
+}
+
+// ── Submit ──
+async function handleSubmit() {
+  const name     = document.getElementById("field-name").value.trim();
+  const email    = document.getElementById("field-email").value.trim();
+  const campus   = document.getElementById("field-campus").value.trim();
+  const questions= document.getElementById("field-questions").value.trim();
+  const msgEl    = document.getElementById("form-message");
+  msgEl.innerHTML = "";
+
+  if (!selectedSlotId)  return showMsg("Please select a session above.", "error");
+  if (!name)            return showMsg("Please enter your name.", "error");
+  if (!email || !/\S+@\S+\.\S+/.test(email)) return showMsg("Please enter a valid email address.", "error");
+  if (!campus)          return showMsg("Please enter your campus or department.", "error");
+
+  const slot = CONFIG.slots.find(s => s.id === selectedSlotId);
+  if (countForSlot(selectedSlotId) >= CONFIG.maxPerSlot) return showMsg("That slot just filled up — please choose another.", "error");
+
+  const dup = getSignups().find(s => s.slotId === selectedSlotId && s.email.toLowerCase() === email.toLowerCase());
+  if (dup) return showMsg("You're already signed up for that session!", "error");
+
+  const btn = document.getElementById("submit-btn");
+  btn.disabled = true; btn.textContent = "Saving…";
+
+  const entry = { slotId: selectedSlotId, topic: slot.topic, format: slot.format, date: slot.date, time: slot.time, name, email, campus, questions, signedUpAt: new Date().toISOString() };
+  saveSignup(entry);
+
+  try { await sendEmails(entry, slot); } catch(e) { console.warn("EmailJS:", e); }
+
+  renderSlots();
+  showMsg(`You're registered! 🌴 See you on ${slot.date} at ${slot.time}. Check your email for confirmation.`, "success");
+  ["field-name","field-email","field-campus","field-questions"].forEach(id => document.getElementById(id).value = "");
+  const d = document.getElementById("selected-display");
+  d.textContent = "Choose a session above first";
+  d.classList.add("empty");
+  selectedSlotId = null;
+  btn.disabled = false; btn.textContent = "Reserve my spot 🌴";
+}
+
+function showMsg(text, type) {
+  document.getElementById("form-message").innerHTML = `<div class="message ${type}">${text}</div>`;
+}
+
+// ── Email via Formspree ──
+// Formspree is free and requires no account setup for the first form.
+// On first submission, Formspree will send a confirmation email to earlyh@friscoisd.org
+// asking you to verify the address — click that link once and all future submissions
+// will arrive in your inbox automatically. No API keys needed.
+async function sendEmails(entry, slot) {
+  const body = {
+    _replyto: entry.email,
+    _subject: `New signup: ${slot.topic} — ${slot.date}, ${slot.time}`,
+    Name: entry.name,
+    Email: entry.email,
+    Campus: entry.campus,
+    Session: slot.topic,
+    Format: slot.format,
+    Date: slot.date,
+    Time: slot.time,
+    "Questions": entry.questions || "None",
+    "Signed up at": new Date().toLocaleString(),
+  };
+  await fetch("https://formspree.io/f/earlyh@friscoisd.org", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+// ── Admin ──
+let adminUnlocked = false;
+function openAdmin() { document.getElementById("admin-modal").classList.add("open"); if (adminUnlocked) renderDashboard(); }
+function closeAdmin() { document.getElementById("admin-modal").classList.remove("open"); }
+function checkPwd() {
+  if (document.getElementById("admin-pwd").value === CONFIG.adminPassword) {
+    adminUnlocked = true;
+    document.getElementById("admin-login").style.display = "none";
+    document.getElementById("admin-dashboard").style.display = "block";
+    renderDashboard();
+  } else { document.getElementById("pwd-error").textContent = "Incorrect password."; }
+}
+
+function renderDashboard() {
+  const signups = getSignups();
+  document.getElementById("admin-stats").innerHTML = `
+    <div class="stat-card"><div class="val">${signups.length}</div><div class="lbl">Total registrations</div></div>
+    <div class="stat-card"><div class="val">${CONFIG.slots.length}</div><div class="lbl">Total slots</div></div>
+    <div class="stat-card"><div class="val">${CONFIG.slots.filter(s=>countForSlot(s.id)>=CONFIG.maxPerSlot).length}</div><div class="lbl">Slots full</div></div>
+  `;
+  const sel = document.getElementById("filter-slot");
+  const cur = sel.value;
+  sel.innerHTML = `<option value="">All sessions</option>`;
+  CONFIG.slots.forEach(s => {
+    const o = document.createElement("option");
+    o.value = s.id; o.textContent = `${s.date} · ${s.time} · ${s.topic}`;
+    if (o.value === cur) o.selected = true;
+    sel.appendChild(o);
+  });
+  renderTable();
+}
+
+function renderTable() {
+  const filter = document.getElementById("filter-slot").value;
+  let signups = getSignups();
+  if (filter) signups = signups.filter(s => s.slotId === filter);
+  const tbody = document.getElementById("admin-tbody");
+  if (!signups.length) { tbody.innerHTML = `<tr><td colspan="8" class="empty-state">No signups yet${filter?" for this slot":""}.</td></tr>`; return; }
+  tbody.innerHTML = signups.map((s,i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td>${esc(s.name)}</td>
+      <td>${esc(s.email)}</td>
+      <td>${esc(s.campus)}</td>
+      <td>${esc(s.topic)}</td>
+      <td style="white-space:nowrap">${esc(s.date)}, ${esc(s.time)}</td>
+      <td style="max-width:200px;white-space:normal">${esc(s.questions||"—")}</td>
+      <td style="white-space:nowrap">${new Date(s.signedUpAt).toLocaleString()}</td>
+    </tr>
+  `).join("");
+}
+
+function clearFilter() { document.getElementById("filter-slot").value=""; renderTable(); }
+function esc(str) { return String(str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function exportCSV() {
+  const rows = [["Name","Email","Campus","Topic","Format","Date","Time","Questions","Signed Up"]];
+  getSignups().forEach(s => rows.push([s.name,s.email,s.campus,s.topic,s.format,s.date,s.time,s.questions||"",new Date(s.signedUpAt).toLocaleString()]));
+  const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = "data:text/csv;charset=utf-8,"+encodeURIComponent(csv);
+  a.download = "cabana-signups.csv"; a.click();
+}
+
+document.getElementById("admin-modal").addEventListener("click", function(e) { if(e.target===this) closeAdmin(); });
+renderSlots();
+</script>
+</body>
+</html>
